@@ -1,0 +1,30 @@
+Base de datos de la app «Diccionario de sinónimos» (com.crablion.sinonimos)
+==========================================================================
+
+Archivo: tesauro.tsv.gz (texto UTF-8 comprimido con gzip). Es el mismo archivo que va dentro de la app.
+Formato, una línea por palabra:
+  palabra <TAB> sinónimos del sentido 1 separados por comas | sentido 2 | ... <TAB> antónimos separados por comas
+Las líneas que empiezan con «~» son palabras sin entrada propia: se listan las entradas donde aparecen.
+
+Fuentes
+-------
+1. OpenThesaurus en español, de Marcelo Garrone. Versión para LibreOffice/Apache OpenOffice
+   generada el 2012-01-11 (archivo th_es_v2.dat del repositorio LibreOffice/dictionaries, carpeta es).
+   Licencia: GNU LGPL 2.1 (texto completo en LGPL-2.1.txt). README original: README_OpenThesaurus_es.txt.
+2. Sinónimos y antónimos de Wikcionario en español (es.wiktionary.org), extraídos con wiktextract
+   y publicados por kaikki.org (archivo raw-wiktextract-data.jsonl.gz de eswiktionary), descargado el 23 dic 2026.
+   Licencia: Creative Commons Atribución-CompartirIgual 4.0 (texto completo en CC-BY-SA-4.0.txt).
+   Autores: los colaboradores de Wikcionario; el historial de cada página está en es.wiktionary.org.
+
+Cambios hechos por Crablion
+---------------------------
+- Se juntaron las dos fuentes, se quitaron repetidos y grupos contenidos en otros.
+- Se quitaron groserías, palabras marcadas como vulgares o despectivas, y entradas vacías.
+- Se agregaron las entradas «al revés» (~).
+El programa que arma la base está en armar_base.py.
+
+Licencia de esta base combinada
+-------------------------------
+Esta obra derivada se distribuye bajo las mismas licencias de sus fuentes: LGPL 2.1 (por la parte de
+OpenThesaurus) y CC BY-SA 4.0 (por la parte de Wikcionario). Puedes copiarla, modificarla y
+redistribuirla respetando esas licencias. Se ofrece sin garantía.
