@@ -3,6 +3,7 @@ uso:  python _politica.py <carpeta> "<Nombre de la app>" <package> <datos.html> 
   datos.html: el bloque <ul>…</ul> que describe qué datos maneja la app (sección 1).
 Escribe <carpeta>/index.html y agrega la app a index.html.
 """
+import datetime as _dt
 import sys
 from pathlib import Path
 
@@ -13,12 +14,18 @@ base = (R / 'gastos' / 'index.html').read_text(encoding='utf-8')
 head = base[:base.index('<h1>')].replace('Control de gastos</title>', f'{nombre}</title>')
 
 n = 1
+def _hoy():
+    m = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+    d = _dt.date.today()
+    return f"{d.day} de {m[d.month-1]} de {d.year}"
+
+
 def h(t):
     global n
     s = f'<h2>{n}. {t}</h2>'; n += 1; return s
 
 partes = ['<h1>Política de privacidad</h1>',
-          f'<p class="meta">{nombre} ({pkg}) · Crablion · Vigente desde el 21 de noviembre de 2026</p>',
+          f'<p class="meta">{nombre} ({pkg}) · Crablion · Vigente desde el {_hoy()}</p>',
           f'<p>Esta política explica qué información trata la app <strong>{nombre}</strong> (la “App”), publicada por Crablion en Google Play, y cómo se usa.</p>',
           h('Tus datos'), datos,
           h('Suscripción Pro (Google Play y RevenueCat)'),
