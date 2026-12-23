@@ -1,4 +1,7 @@
-# Arma la base combinada: OpenThesaurus es (LGPL 2.1) + sinónimos/antónimos de Wikcionario en español (CC BY-SA).
+# Arma las dos bases de la app, una por fuente y cada una con su licencia:
+#   openthesaurus.tsv.gz  ← OpenThesaurus en español (LGPL 2.1)
+#   wikcionario.tsv.gz    ← sinónimos y antónimos de Wikcionario en español (CC BY-SA 4.0)
+# La app junta las dos al mostrar una palabra. Uso: python armar_base.py <carpeta con th_es_v2.dat y wikt.jsonl.gz> <carpeta de salida>
 import gzip, json, re, sys, collections
 sys.stdout.reconfigure(encoding='utf-8')
 D, OUT = sys.argv[1], sys.argv[2]
@@ -11,8 +14,9 @@ def limpia(w):
     w = re.sub(r'\([^)]*\)', '', w).strip().lower()
     return w if ok.match(w) and w not in GROSERIAS and not any(g in w.split() for g in GROSERIAS) else None
 
-syn = collections.defaultdict(list)   # palabra -> lista de grupos (listas)
-ant = collections.defaultdict(set)
+def nueva():
+    return collections.defaultdict(list), collections.defaultdict(set)   # palabra -> grupos; palabra -> antónimos
+syn, ant = nueva()
 # 1) OpenThesaurus
 L = open(f'{D}/th_es_v2.dat', encoding='latin-1').read().splitlines(); i = 1
 while i < len(L):
@@ -30,6 +34,8 @@ while i < len(L):
             if 'Antónimo' in tags: ant[w].add(x)
             else: g.append(x)
         if g: syn[w].append(g)
+bases = {'openthesaurus': (syn, ant)}
+syn, ant = nueva()
 # 2) Wikcionario
 with gzip.open(f'{D}/wikt.jsonl.gz', 'rt', encoding='utf-8') as f:
     for line in f:
@@ -49,31 +55,36 @@ with gzip.open(f'{D}/wikt.jsonl.gz', 'rt', encoding='utf-8') as f:
         for x in list(o.get('antonyms') or []) + [x for se in o.get('senses', []) for x in se.get('antonyms', [])]:
             y = limpia(x.get('word', ''))
             if y and y != w: ant[w].add(y)
-# 3) Deduplicar: sin repetidos dentro del grupo; quitar grupos contenidos en otro
-fin = {}
-for w in set(syn) | set(ant):
-    gs = []
-    for g in syn.get(w, []):
-        g = list(dict.fromkeys(g))
-        gs.append(g)
-    gs.sort(key=len, reverse=True)
-    keep = []
-    for g in gs:
-        if not any(set(g) <= set(k) for k in keep): keep.append(g)
-    a = sorted(ant.get(w, set()) - {x for g in keep for x in g})
-    if keep or a: fin[w] = (keep, a)
-# 4) Palabras que solo aparecen dentro de la lista de otra: se buscan al revés (hasta 6 grupos), marcadas con «~»
-inv = collections.defaultdict(list)
-for w, (keep, a) in fin.items():
-    for g in keep:
-        for x in g:
-            if x not in fin and ' ' not in x: inv[x].append([w] + [y for y in g if y != x])
-for x, gs in inv.items():
-    fin['~' + x] = (gs[:6], [])
-with open(OUT, 'w', encoding='utf-8', newline='\n') as out:
-    for w in sorted(fin):
-        keep, a = fin[w]
-        out.write(w + '\t' + '|'.join(','.join(g) for g in keep) + '\t' + ','.join(a) + '\n')
-print('directas', sum(1 for k in fin if not k.startswith('~')), 'inversas', sum(1 for k in fin if k.startswith('~')), 'entradas', len(fin), 'con antónimos', sum(1 for v in fin.values() if v[1]))
-for w in 'rápido ciénaga alto feliz iniciar computadora eutanasia celular camión chamba mexicano cosa dolor bonito trabajo grande casa'.split():
-    v = fin.get(w) or fin.get('~'+w); print(w, '→', (len(v[0]), sum(map(len, v[0])), len(v[1])) if v else 'NO')
+bases['wikcionario'] = (syn, ant)
+
+# 3) y 4) por cada fuente: quitar repetidos y agregar las entradas al revés
+def escribir(nombre, syn, ant):
+    # 3) Deduplicar: sin repetidos dentro del grupo; quitar grupos contenidos en otro
+    fin = {}
+    for w in set(syn) | set(ant):
+        gs = []
+        for g in syn.get(w, []):
+            g = list(dict.fromkeys(g))
+            gs.append(g)
+        gs.sort(key=len, reverse=True)
+        keep = []
+        for g in gs:
+            if not any(set(g) <= set(k) for k in keep): keep.append(g)
+        a = sorted(ant.get(w, set()) - {x for g in keep for x in g})
+        if keep or a: fin[w] = (keep, a)
+    # 4) Palabras que solo aparecen dentro de la lista de otra: se buscan al revés (hasta 6 grupos), marcadas con «~»
+    inv = collections.defaultdict(list)
+    for w, (keep, a) in fin.items():
+        for g in keep:
+            for x in g:
+                if x not in fin and ' ' not in x: inv[x].append([w] + [y for y in g if y != x])
+    for x, gs in inv.items():
+        fin['~' + x] = (gs[:6], [])
+    with gzip.open(f'{OUT}/{nombre}.tsv.gz', 'wt', encoding='utf-8', newline='\n', compresslevel=9) as out:
+        for w in sorted(fin):
+            keep, a = fin[w]
+            out.write(w + '\t' + '|'.join(','.join(g) for g in keep) + '\t' + ','.join(a) + '\n')
+    print(nombre, 'directas', sum(1 for k in fin if not k.startswith('~')), 'inversas', sum(1 for k in fin if k.startswith('~')), 'con antónimos', sum(1 for v in fin.values() if v[1]))
+
+for nombre, (sy, an) in bases.items():
+    escribir(nombre, sy, an)
