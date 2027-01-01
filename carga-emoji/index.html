@@ -14,49 +14,131 @@
   .meta { color:var(--muted); margin:0 0 24px; }
   a { color:var(--accent); }
   ul { padding-left:1.2em; }
+  .idiomas { display:flex; gap:16px; margin:0 0 24px; }
+  .idiomas a { padding:8px 0; }
+  .idiomas a[aria-current] { color:var(--fg); font-weight:600; text-decoration:none; }
+  .js section[lang] { display:none; }
+  .js section[lang].activo { display:block; }
 </style>
 </head>
 <body>
 <main>
+<nav class="idiomas" aria-label="Idioma / Language / Langue"><a href="#es" lang="es">Español</a><a href="#en" lang="en">English</a><a href="#fr" lang="fr">Français</a></nav>
+<section lang="es">
 <h1>Política de privacidad</h1>
-<p class="meta">Carga Emoji (iPhone, com.juansolis.cargaemoji) · Crablion · Vigente desde el 9 de diciembre de 2026</p>
+<p class="meta">Carga Emoji (iPhone, com.juansolis.cargaemoji; App Store ID 6845567078) · Crablion · Vigente desde el 1 de enero de 2027</p>
 <p>Esta política explica qué información trata la app <strong>Carga Emoji</strong> (la “App”), publicada por Crablion en el App Store de Apple, y cómo se usa.</p>
-
-<h2>1. Batería, widgets y animaciones</h2>
+<h2>1. Lo que guardas se queda en tu iPhone</h2>
 <ul>
-<li><strong>Nivel de batería:</strong> la App lee el nivel y el estado de carga de tu iPhone con las herramientas de iOS para mostrarlos en sus widgets, en la animación de carga y en la Actividad en vivo. Ese dato <strong>no sale de tu iPhone</strong>.</li>
-<li><strong>Widgets y Actividad en vivo:</strong> tus estilos, emojis y colores se guardan solo en tu iPhone. La Actividad en vivo se actualiza dentro del dispositivo; no usamos notificaciones push ni servidores.</li>
-<li><strong>Atajos:</strong> si creas una automatización en la app Atajos (por ejemplo, “al conectar el cargador”), la ejecuta iOS en tu iPhone. La App no recibe información de tus otros atajos.</li>
-<li>La App guarda en tu iPhone qué animaciones tienes desbloqueadas y hasta cuándo. Al desinstalarla se borra.</li>
+<li><strong>Batería:</strong> El nivel de batería y tu diario de carga se guardan solo en tu iPhone.</li>
+<li><strong>Fotos y videos:</strong> Eliges la foto o el video de tu animación con el selector de Apple, que solo le da a la App lo que tocas. No se sube a ningún lado.</li>
+<li><strong>Notificaciones:</strong> Los avisos de batería los muestra tu iPhone.</li>
+<li><strong>Sin cuentas:</strong> la App no usa cuentas ni tiene servidores propios.</li>
 </ul>
-
-<h2>2. Publicidad (Google AdMob)</h2>
-<p>La App es gratuita y muestra anuncios mediante <strong>Google AdMob</strong>, un servicio de Google LLC. Son principalmente anuncios con recompensa que tú decides ver para desbloquear animaciones especiales durante 24 horas. Para mostrar y medir anuncios, el SDK de AdMob puede recopilar automáticamente:</p>
+<h2>2. Suscripción Pro (Apple y RevenueCat)</h2>
+<p>Las compras se hacen con tu cuenta de Apple y las cobra <strong>Apple</strong>; Crablion nunca recibe tus datos de pago. Para saber si tienes la suscripción activa, la App usa <strong>RevenueCat</strong>, un servicio de RevenueCat, Inc. que procesa:</p>
 <ul>
-<li>El identificador de publicidad del dispositivo (IDFA), <strong>solo si das permiso</strong> en el aviso de Apple “Permitir que la app rastree tu actividad”.</li>
-<li>Información del dispositivo y de la red (modelo, versión de iOS, idioma, dirección IP y la ubicación aproximada que se deriva de ella).</li>
-<li>Interacciones con los anuncios y datos de diagnóstico (fallas y rendimiento).</li>
+<li>Un identificador anónimo de la App, que no está ligado a tu nombre ni a tu correo.</li>
+<li>La información de tus compras dentro de la App: producto, fechas, renovaciones y país de la tienda.</li>
+<li>Datos técnicos del dispositivo: modelo, versión de iOS, idioma y la dirección IP con la que se conecta.</li>
 </ul>
-<p>Estos datos se usan para mostrar anuncios, medir su rendimiento, obtener estadísticas y prevenir fraudes. Se transmiten cifrados. AdMob no recibe tus ajustes de widgets ni animaciones. Puedes consultar cómo los trata Google en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Cómo utiliza Google la información de sitios o apps que usan sus servicios</a> y en la <a href="https://policies.google.com/privacy" rel="noopener">Política de privacidad de Google</a>.</p>
-
-<h2>3. Tus opciones</h2>
+<p>Se usan para activar, renovar y restaurar tu suscripción, y para estadísticas de ingresos. RevenueCat no recibe lo que guardas en la App. Consulta la <a href="https://www.revenuecat.com/privacy" rel="noopener">política de privacidad de RevenueCat</a>.</p>
+<p>Puedes administrar o cancelar tu suscripción en Ajustes → tu nombre → Suscripciones.</p>
+<h2>3. Publicidad y rastreo</h2>
+<p>La App no muestra publicidad, no usa el identificador de publicidad y no te rastrea.</p>
+<h2>4. Tus opciones</h2>
 <ul>
-<li><strong>Rastreo:</strong> si eliges “Solicitar a la app no rastrear”, la App no accede al IDFA y los anuncios que veas no serán personalizados. Puedes cambiarlo en Configuración → Privacidad y seguridad → Rastreo.</li>
-<li><strong>Consentimiento:</strong> si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, la App te pide consentimiento antes de mostrar anuncios personalizados.</li>
-<li><strong>Actividad en vivo:</strong> puedes desactivarla en Configuración → Carga Emoji.</li>
+<li><strong>Permisos:</strong> puedes quitar cualquier permiso en los Ajustes de tu iPhone. Solo deja de funcionar lo que lo necesita.</li>
+<li><strong>Borrar tus datos:</strong> al borrar la App se elimina lo que guardaste en ella.</li>
 </ul>
-
-<h2>4. Datos que no recopilamos</h2>
-<p>La App no requiere cuenta ni inicio de sesión. Crablion no recopila tu nombre, correo, contactos, ubicación precisa, fotos ni el contenido de tu iPhone.</p>
-
 <h2>5. Menores de edad</h2>
 <p>La App no está dirigida a menores de 13 años y no recopila a sabiendas información personal de niños.</p>
-
-<h2>6. Cambios a esta política</h2>
-<p>Si esta política cambia, publicaremos la nueva versión en esta misma página con su fecha de vigencia.</p>
-
-<h2>7. Contacto</h2>
-<p>Si tienes preguntas sobre esta política o sobre tus datos, escríbenos a <a href="mailto:crablion99@gmail.com">crablion99@gmail.com</a>.</p>
+<h2>6. Cambios y contacto</h2>
+<p>Si esta política cambia, publicaremos la nueva versión en esta misma página con su fecha. Si tienes preguntas, escríbenos a <a href="mailto:crablion99@gmail.com">crablion99@gmail.com</a>.</p>
+</section>
+<section lang="en">
+<h1>Privacy Policy</h1>
+<p class="meta">Emoji Charge (iPhone, com.juansolis.cargaemoji; App Store ID 6845567078) · Crablion · Effective January 1, 2027</p>
+<p>This policy explains what information the <strong>Emoji Charge</strong> app (the “App”), published by Crablion on Apple’s App Store, handles and how it is used.</p>
+<h2>1. What you save stays on your iPhone</h2>
+<ul>
+<li><strong>Battery:</strong> Your battery level and charging diary are saved only on your iPhone.</li>
+<li><strong>Photos and videos:</strong> You pick the photo or video for your animation with Apple’s picker, which only gives the App what you tap. It isn’t uploaded anywhere.</li>
+<li><strong>Notifications:</strong> Battery alerts are shown by your iPhone.</li>
+<li><strong>No accounts:</strong> the App uses no accounts and has no servers of its own.</li>
+</ul>
+<h2>2. Pro subscription (Apple and RevenueCat)</h2>
+<p>Purchases are made with your Apple Account and charged by <strong>Apple</strong>; Crablion never receives your payment details. To know whether your subscription is active, the App uses <strong>RevenueCat</strong>, a service of RevenueCat, Inc. that processes:</p>
+<ul>
+<li>An anonymous App identifier, not linked to your name or email.</li>
+<li>Information about your in-app purchases: product, dates, renewals and store country.</li>
+<li>Technical device data: model, iOS version, language and the IP address used to connect.</li>
+</ul>
+<p>It is used to activate, renew and restore your subscription, and for revenue statistics. RevenueCat does not receive what you save in the App. See <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat’s privacy policy</a>.</p>
+<p>You can manage or cancel your subscription in Settings → your name → Subscriptions.</p>
+<h2>3. Advertising and tracking</h2>
+<p>The App shows no advertising, does not use the advertising identifier and does not track you.</p>
+<h2>4. Your choices</h2>
+<ul>
+<li><strong>Permissions:</strong> you can remove any permission in your iPhone’s Settings. Only what needs it stops working.</li>
+<li><strong>Deleting your data:</strong> deleting the App removes what you saved in it.</li>
+</ul>
+<h2>5. Children</h2>
+<p>The App is not directed to children under 13 and does not knowingly collect personal information from children.</p>
+<h2>6. Changes and contact</h2>
+<p>If this policy changes, we will publish the new version on this page with its date. If you have questions, write to <a href="mailto:crablion99@gmail.com">crablion99@gmail.com</a>.</p>
+</section>
+<section lang="fr">
+<h1>Politique de confidentialité</h1>
+<p class="meta">Charge Emoji (iPhone, com.juansolis.cargaemoji ; App Store ID 6845567078) · Crablion · En vigueur depuis le 1er janvier 2027</p>
+<p>Cette politique explique quelles informations l’app <strong>Charge Emoji</strong> (l’« App »), publiée par Crablion sur l’App Store d’Apple, traite et comment elles sont utilisées.</p>
+<h2>1. Ce que vous enregistrez reste sur votre iPhone</h2>
+<ul>
+<li><strong>Batterie :</strong> Le niveau de batterie et votre journal de charge sont enregistrés seulement sur votre iPhone.</li>
+<li><strong>Photos et vidéos :</strong> Vous choisissez la photo ou la vidéo de votre animation avec le sélecteur d’Apple, qui ne donne à l’App que ce que vous touchez. Rien n’est envoyé.</li>
+<li><strong>Notifications :</strong> Les alertes de batterie sont affichées par votre iPhone.</li>
+<li><strong>Sans compte :</strong> l’App n’utilise pas de compte et n’a pas de serveur propre.</li>
+</ul>
+<h2>2. Abonnement Pro (Apple et RevenueCat)</h2>
+<p>Les achats se font avec votre compte Apple et sont facturés par <strong>Apple</strong> ; Crablion ne reçoit jamais vos données de paiement. Pour savoir si votre abonnement est actif, l’App utilise <strong>RevenueCat</strong>, un service de RevenueCat, Inc. qui traite :</p>
+<ul>
+<li>Un identifiant anonyme de l’App, non lié à votre nom ni à votre e-mail.</li>
+<li>Les informations sur vos achats dans l’App : produit, dates, renouvellements et pays de la boutique.</li>
+<li>Des données techniques de l’appareil : modèle, version d’iOS, langue et adresse IP de connexion.</li>
+</ul>
+<p>Elles servent à activer, renouveler et restaurer votre abonnement, et à des statistiques de revenus. RevenueCat ne reçoit pas ce que vous enregistrez dans l’App. Consultez la <a href="https://www.revenuecat.com/privacy" rel="noopener">politique de confidentialité de RevenueCat</a>.</p>
+<p>Vous pouvez gérer ou annuler votre abonnement dans Réglages → votre nom → Abonnements.</p>
+<h2>3. Publicité et suivi</h2>
+<p>L’App n’affiche pas de publicité, n’utilise pas l’identifiant publicitaire et ne vous suit pas.</p>
+<h2>4. Vos choix</h2>
+<ul>
+<li><strong>Autorisations :</strong> vous pouvez retirer toute autorisation dans les Réglages de votre iPhone. Seul ce qui en a besoin cesse de fonctionner.</li>
+<li><strong>Supprimer vos données :</strong> supprimer l’App efface ce que vous y avez enregistré.</li>
+</ul>
+<h2>5. Mineurs</h2>
+<p>L’App ne s’adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment d’informations personnelles d’enfants.</p>
+<h2>6. Modifications et contact</h2>
+<p>Si cette politique change, nous publierons la nouvelle version sur cette page avec sa date. Pour toute question, écrivez à <a href="mailto:crablion99@gmail.com">crablion99@gmail.com</a>.</p>
+</section>
 </main>
+<script>
+(function () {
+  var t = {"es": "Política de privacidad — Afinador", "en": "Privacy Policy — Tuner", "fr": "Politique de confidentialité — Accordeur"}, d = document;
+  function pon(l) {
+    d.documentElement.lang = l; d.title = t[l];
+    d.querySelectorAll('section[lang]').forEach(function (s) { s.classList.toggle('activo', s.lang === l); });
+    d.querySelectorAll('.idiomas a').forEach(function (a) { if (a.hash === '#' + l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function elige() {
+    var h = location.hash.slice(1); if (t[h]) return h;
+    var n = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']);
+    for (var i = 0; i < n.length; i++) { var c = n[i].slice(0, 2).toLowerCase(); if (t[c]) return c; }
+    return 'en';
+  }
+  d.documentElement.className = 'js';
+  pon(elige());
+  addEventListener('hashchange', function () { pon(elige()); scrollTo(0, 0); });
+})();
+</script>
 </body>
 </html>
